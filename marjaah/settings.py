@@ -1,6 +1,6 @@
 """
 Django settings for Marjaah Trading — M.SHOP Qatar
-Supports: local development (SQLite) + Render staging (PostgreSQL) + cPanel production
+Supports: local development (SQLite) + Render staging (PostgreSQL) + Vercel + cPanel production
 """
 import os
 from pathlib import Path
@@ -24,7 +24,7 @@ if _env_file.exists():
                         os.environ[k] = v
 
 # ─── SECURITY ─────────────────────────────────────────────────────────────────
-# DEBUG is False on Render and cPanel (set DEBUG=True in .env for local dev)
+# DEBUG is False on Render, Vercel, and cPanel (set DEBUG=True in .env for local dev)
 DEBUG = os.environ.get('DEBUG', 'False').lower() in ('true', '1', 'yes')
 
 SECRET_KEY = os.environ.get('SECRET_KEY')
@@ -36,9 +36,18 @@ if not SECRET_KEY:
         from django.core.exceptions import ImproperlyConfigured
         raise ImproperlyConfigured("SECRET_KEY environment variable is required in production.")
 
-# Dynamic ALLOWED_HOSTS — automatically supports Render and custom domains
+# Dynamic ALLOWED_HOSTS — automatically supports Render, Vercel, and custom domains
 _ALLOWED_HOST = os.environ.get('ALLOWED_HOST', '')
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', '.onrender.com', '.web.app', '.firebaseapp.com', '.run.app']
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    '0.0.0.0',
+    '.onrender.com',
+    '.vercel.app',
+    '.web.app',
+    '.firebaseapp.com',
+    '.run.app',
+]
 if _ALLOWED_HOST:
     for host in _ALLOWED_HOST.split(','):
         if host.strip():
@@ -46,10 +55,11 @@ if _ALLOWED_HOST:
 if DEBUG:
     ALLOWED_HOSTS.append('*')
 
-# CSRF trusted origins for HTTPS deployments (Render, cPanel)
+# CSRF trusted origins for HTTPS deployments (Render, Vercel, cPanel)
 CSRF_TRUSTED_ORIGINS = [
     'https://*.onrender.com',
     'https://marjaah-qatar.onrender.com',
+    'https://*.vercel.app',
     'https://*.web.app',
     'https://*.firebaseapp.com',
     'https://*.run.app',
