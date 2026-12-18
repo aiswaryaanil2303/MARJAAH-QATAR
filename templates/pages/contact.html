@@ -25,6 +25,10 @@
               <p class="text-xs mt-1 leading-relaxed" style="color:var(--text-secondary)">
                 {% if is_rtl %}صالة عرضنا في الدوحة مفتوحة لاستقبالكم. تفضل بزيارتنا لتجربة الأجهزة واستشارة الخبراء مباشرة.{% else %}Available at our Doha showroom. Visit us for in-person demos and hardware consultation.{% endif %}
               </p>
+              <a href="{{ store_map_url }}" target="_blank" rel="noopener noreferrer" class="text-xs mt-2 font-bold inline-flex items-center gap-1.5 hover:underline" style="color:var(--color-accent)">
+                <span>{% if is_rtl %}عرض الموقع على خرائط جوجل{% else %}Open in Google Maps{% endif %}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+              </a>
             </div>
           </div>
         </div>

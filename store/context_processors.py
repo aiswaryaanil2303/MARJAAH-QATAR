@@ -72,5 +72,6 @@ def site_context(request):
         'nav_links': nav_links,
         'hero_banner': hero_banner,
         'admin_banner': admin_banner,
+        'store_map_url': 'https://www.google.com/maps/place/building+number+12+Shop+8,+M+Shop+Qatar,+Street+295,+Al+Wakrah/data=!4m2!3m1!1s0x3e45cfc5476b9d47:0xa45ffe20f32a22a3',
     }
 
